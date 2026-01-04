@@ -1,0 +1,30 @@
+{% extends 'master/base.html' %}
+
+{% block body %}
+    
+
+    
+
+<h2>Style an HTML Form with CSS</h2>
+
+<form method="POST">
+    {% csrf_token %}
+  <label for="fname">Name</label>
+  <input type="text" id="fname"value="{{edit.name}}" name="name" placeholder="Your name..">
+
+  <label for="lname">roll</label>
+  <input type="text" id="lname"value="{{edit.roll}} "name="roll" placeholder="Your last name..">
+
+  <label for="lname">dep</label>
+  <input type="text" id="lname"value="{{edit.dep}}" name="dep" placeholder="Your last name..">
+
+  <label for="lname">dob</label>
+  <input type="text" id="lname"value="{{edit.dob|date: 'Y-m-d'}}" name="dob" placeholder="Your last name..">
+
+
+  <label for="lname">detais</label>
+ <textarea name="text" id="" >{{edit.detais}}</textarea>
+
+  <input type="submit" value="Submit">
+</form>
+{% endblock body %}

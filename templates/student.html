@@ -1,0 +1,47 @@
+{% extends 'master/base.html' %}
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+</style>
+</head>
+<body>
+
+{% block body %}
+    
+
+    
+<h1>A Fancy Table</h1>
+
+<table>
+  <tr>
+    <th>name</th>
+    <th>roll</th>
+    <th>dep</th>
+    <th>dob</th>
+    <th>detais</th>
+    <th>action</th>
+   
+  </tr>
+  
+  {% for i in data %}
+    
+
+    
+  <tr>
+    <td>{{i.name}}</td>
+    <td>{{i.roll}}</td>
+    <td>{{i.dep}}</td>
+    <td>{{i.dob}}</td>
+    <td>{{i.detais}}</td>
+    <td>
+        <a href="{% url 'deletestudent' i.id %}">delete</a>
+        <a href="{% url 'editstudent' i.id %}">edit</a>
+    </td>
+  </tr>
+  {% endfor %}
+  {% endblock body %}
+</table>
+
+</body>
+</html>
